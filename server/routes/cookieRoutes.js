@@ -4,7 +4,6 @@ const { authenticateUser, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Public: Get all available cookies for the menu
 router.get('/', async (req, res) => {
   try {
     const cookies = await Cookie.findAll({
@@ -16,7 +15,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Protected: Add a new cookie flavor (ADMIN ONLY)
 router.post('/', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const { name, description, price, imageUrl, isAvailable } = req.body;
@@ -33,7 +31,6 @@ router.post('/', authenticateUser, requireAdmin, async (req, res) => {
   }
 });
 
-// Toggle cookie availability (ADMIN ONLY)
 router.patch('/:id/toggle', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const cookie = await Cookie.findByPk(req.params.id);
@@ -50,16 +47,14 @@ router.patch('/:id/toggle', authenticateUser, requireAdmin, async (req, res) => 
   }
 });
 
-// REORDER COOKIES (ADMIN ONLY)
 router.put('/reorder', authenticateUser, requireAdmin, async (req, res) => {
   try {
-    const { orderedIds } = req.body; // Array of IDs in their new order: [3, 1, 4, 2]
+    const { orderedIds } = req.body;
 
     if (!Array.isArray(orderedIds)) {
       return res.status(400).json({ message: 'orderedIds array is required.' });
     }
 
-    // Update displayOrder for each cookie in MySQL
     const updates = orderedIds.map((id, index) =>
       Cookie.update({ displayOrder: index }, { where: { id } })
     );
@@ -71,7 +66,6 @@ router.put('/reorder', authenticateUser, requireAdmin, async (req, res) => {
   }
 });
 
-// UPDATE / EDIT A COOKIE (ADMIN ONLY)
 router.put('/:id', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const { name, description, price, imageUrl, isAvailable } = req.body;
@@ -95,7 +89,6 @@ router.put('/:id', authenticateUser, requireAdmin, async (req, res) => {
   }
 });
 
-// DELETE A COOKIE (ADMIN ONLY)
 router.delete('/:id', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const cookie = await Cookie.findByPk(req.params.id);

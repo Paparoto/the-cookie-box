@@ -11,26 +11,21 @@ const orderRoutes = require('./routes/orderRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-
-// Middlewares
 app.use(cors({
-  origin: 'http://localhost:5173', // Vue Vite frontend
-  credentials: true               // CRITICAL: Allows browser to receive and send cookies
+  origin: 'http://localhost:5173',
+  credentials: true
 }));
 app.use(express.json());
-app.use(cookieParser());           // Reads cookies from incoming requests
+app.use(cookieParser());
 
-// Register API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/cookies', cookieRoutes);
 app.use('/api/orders', orderRoutes); 
 
-// Root route
 app.get('/', (req, res) => {
   res.send('Cookie Shop API is running!');
 });
 
-// Start server
 async function startServer() {
   try {
     await sequelize.authenticate();

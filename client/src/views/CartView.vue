@@ -54,7 +54,6 @@ async function submitOrder() {
     </div>
 
     <div v-else class="cart-container">
-      <!-- Items List -->
       <div class="cart-items">
         <div v-for="item in cartState.items" :key="item.cookie.id" class="cart-item">
           <img :src="item.cookie.imageUrl" :alt="item.cookie.name" class="thumb" />
@@ -71,7 +70,6 @@ async function submitOrder() {
         </div>
       </div>
 
-      <!-- Checkout Box -->
       <div class="summary-card">
         <h3>Order Summary</h3>
         <p class="summary-line">Total Cookies: <span>{{ cartState.totalCount }}</span></p>

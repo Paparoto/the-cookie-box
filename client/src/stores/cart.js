@@ -1,7 +1,7 @@
 import { reactive, computed } from 'vue';
 
 export const cartState = reactive({
-  items: [], // Array of { cookie, quantity }
+  items: [],
 
   addItem(cookie) {
     const existing = this.items.find(i => i.cookie.id === cookie.id);

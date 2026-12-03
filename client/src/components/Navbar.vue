@@ -20,12 +20,10 @@ async function handleLogout() {
       <router-link to="/">Home</router-link>
       <router-link to="/menu">Menu</router-link>
 
-      <!-- Cart indicator always visible -->
       <router-link to="/cart">
         Box 🛒 <span v-if="cartState.totalCount > 0">({{ cartState.totalCount }})</span>
       </router-link>
 
-      <!-- If Logged In -->
       <template v-if="authState.isAuthenticated">
         <router-link to="/my-orders">My Orders</router-link>
         <span class="user-greeting">Hi, {{ authState.user?.name }}!</span>
@@ -35,7 +33,6 @@ async function handleLogout() {
         </router-link>
       </template>
 
-      <!-- If Not Logged In -->
       <template v-else>
         <router-link to="/login">Login</router-link>
         <router-link to="/register" class="btn-primary">Register</router-link>
@@ -44,7 +41,6 @@ async function handleLogout() {
   </nav>
 </template>
 
-<!-- styles stay the same -->
 <style scoped>
 .navbar {
   display: flex;

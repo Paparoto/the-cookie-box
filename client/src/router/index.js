@@ -12,7 +12,7 @@ const routes = [
   { path: '/menu', name: 'menu', component: MenuView },
   { path: '/cart', name: 'cart', component: CartView },
   { path: '/my-orders', name: 'my-orders', component: MyOrdersView },
-  { path: '/admin', name: 'admin', component: AdminView }, // <-- ADD
+  { path: '/admin', name: 'admin', component: AdminView },
   { path: '/login', name: 'login', component: LoginView },
   { path: '/register', name: 'register', component: RegisterView }
 ];

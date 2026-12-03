@@ -9,7 +9,6 @@ const activeTab = ref('cookies');
 const formMessage = ref('');
 const formError = ref('');
 
-// Form state
 const editingCookieId = ref(null);
 const cookieForm = ref({
   name: '',
@@ -37,21 +36,18 @@ async function fetchData() {
   }
 }
 
-// 1. CREATE OR UPDATE COOKIE
 async function handleSubmitCookie() {
   formMessage.value = '';
   formError.value = '';
 
   try {
     if (editingCookieId.value) {
-      // UPDATE existing cookie
       const res = await api.put(`/cookies/${editingCookieId.value}`, cookieForm.value);
       const index = cookies.value.findIndex(c => c.id === editingCookieId.value);
       if (index !== -1) cookies.value[index] = res.data.cookie;
       formMessage.value = `"${res.data.cookie.name}" updated successfully!`;
       cancelEdit();
     } else {
-      // CREATE new cookie
       const res = await api.post('/cookies', cookieForm.value);
       cookies.value.push(res.data);
       formMessage.value = `"${res.data.name}" added to menu!`;
@@ -91,7 +87,6 @@ function resetForm() {
   };
 }
 
-// 2. TOGGLE AVAILABILITY
 async function toggleCookie(cookieId) {
   try {
     const res = await api.patch(`/cookies/${cookieId}/toggle`);
@@ -102,7 +97,6 @@ async function toggleCookie(cookieId) {
   }
 }
 
-// 3. DELETE COOKIE
 async function deleteCookie(cookieId) {
   if (!confirm('Are you sure you want to permanently delete this cookie?')) return;
 
@@ -115,7 +109,6 @@ async function deleteCookie(cookieId) {
   }
 }
 
-// 4. DRAG & DROP REORDERING
 function onDragStart(index) {
   draggedIndex = index;
 }
@@ -135,7 +128,6 @@ async function onDrop(targetIndex) {
   }
 }
 
-// 5. UPDATE ORDER STATUS
 async function updateStatus(orderId, newStatus) {
   try {
     await api.patch(`/orders/${orderId}/status`, { status: newStatus });
@@ -146,7 +138,6 @@ async function updateStatus(orderId, newStatus) {
   }
 }
 
-// 6. DELETE ORDER
 async function deleteOrder(orderId) {
   if (!confirm(`Are you sure you want to delete Order #${orderId}?`)) return;
 
@@ -165,7 +156,6 @@ onMounted(fetchData);
   <div class="admin-page">
     <h2>Admin Dashboard 🛠️</h2>
 
-    <!-- Navigation Tabs -->
     <div class="tabs">
       <button :class="{ active: activeTab === 'cookies' }" @click="activeTab = 'cookies'">
         Manage Menu & Cookies
@@ -177,11 +167,9 @@ onMounted(fetchData);
 
     <p v-if="loading">Loading admin data...</p>
 
-    <!-- TAB 1: COOKIES & MENU -->
     <div v-else-if="activeTab === 'cookies'" class="tab-content">
       <div class="admin-grid">
 
-        <!-- Form: Add or Edit -->
         <div class="card form-card">
           <h3>
             {{ editingCookieId ? '✏️ Edit Cookie' : '🍪 Add a New Cookie Flavor' }}
@@ -227,7 +215,6 @@ onMounted(fetchData);
           </form>
         </div>
 
-        <!-- Inventory List -->
         <div class="card list-card">
           <h3>Current Menu ({{ cookies.length }})</h3>
           <p class="hint">💡 Grab the ☰ icon to drag and reorder items.</p>
@@ -252,7 +239,6 @@ onMounted(fetchData);
               </div>
 
               <div class="actions">
-                <!-- Toggle stock -->
                 <button 
                   :class="['toggle-btn', cookie.isAvailable ? 'btn-available' : 'btn-disabled']"
                   @click="toggleCookie(cookie.id)"
@@ -260,12 +246,10 @@ onMounted(fetchData);
                   {{ cookie.isAvailable ? 'In Stock' : 'Out of Stock' }}
                 </button>
 
-                <!-- Edit Button -->
                 <button @click="startEdit(cookie)" class="btn-icon" title="Edit Cookie">
                   ✏️
                 </button>
 
-                <!-- Delete Button -->
                 <button @click="deleteCookie(cookie.id)" class="btn-icon" title="Delete Cookie">
                   🗑️
                 </button>
@@ -277,7 +261,6 @@ onMounted(fetchData);
       </div>
     </div>
 
-    <!-- TAB 2: ORDERS -->
     <div v-else-if="activeTab === 'orders'" class="tab-content">
       <div v-if="orders.length === 0" class="empty-state">No orders placed yet.</div>
       <table v-else class="styled-table">
@@ -319,7 +302,6 @@ onMounted(fetchData);
                   <option value="ready">Ready</option>
                   <option value="completed">Completed</option>
                 </select>
-                <!-- Delete Order Button -->
                 <button @click="deleteOrder(order.id)" class="btn-icon" title="Delete Order">
                   🗑️
                 </button>

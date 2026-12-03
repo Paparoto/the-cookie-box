@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import api from '../api/axios';
-import { cartState } from '../stores/cart'; // <-- Import cart
+import { cartState } from '../stores/cart';
 
 const cookies = ref([]);
 const loading = ref(true);
@@ -23,7 +23,6 @@ onMounted(async () => {
   <div class="menu-page">
     <div class="header-row">
       <h2>Our Freshly Baked Menu</h2>
-      <!-- Shows live item count in box -->
       <router-link to="/cart" class="cart-pill">
         🛒 My Box ({{ cartState.totalCount }})
       </router-link>

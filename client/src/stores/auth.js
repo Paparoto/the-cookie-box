@@ -6,7 +6,6 @@ export const authState = reactive({
   isAuthenticated: false,
   isLoading: true,
 
-  // Checks if user is already logged in via cookie on page reload
   async checkAuth() {
     try {
       const response = await api.get('/auth/me');

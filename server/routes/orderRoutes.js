@@ -4,7 +4,6 @@ const { authenticateUser } = require('../middleware/auth');
 
 const router = express.Router();
 
-// 1. PLACE AN ORDER (Protected: requires login cookie)
 router.post('/', authenticateUser, async (req, res) => {
   try {
     const { items, pickupDate } = req.body;
@@ -16,7 +15,6 @@ router.post('/', authenticateUser, async (req, res) => {
       return res.status(400).json({ message: 'Please select a pickup date.' });
     }
 
-    // Calculate total price directly on server to prevent price tampering
     let totalPrice = 0;
     const verifiedItems = [];
 
@@ -33,7 +31,6 @@ router.post('/', authenticateUser, async (req, res) => {
       });
     }
 
-    // Create the master Order record
     const newOrder = await Order.create({
       userId: req.user.id,
       totalPrice: totalPrice.toFixed(2),
@@ -41,7 +38,6 @@ router.post('/', authenticateUser, async (req, res) => {
       status: 'pending'
     });
 
-    // Create all the linked OrderItem records
     const orderItemsToCreate = verifiedItems.map(item => ({
       ...item,
       orderId: newOrder.id
@@ -57,7 +53,6 @@ router.post('/', authenticateUser, async (req, res) => {
   }
 });
 
-// 2. GET MY ORDERS (Protected: gets only logged-in user's orders)
 router.get('/my-orders', authenticateUser, async (req, res) => {
   try {
     const orders = await Order.findAll({
@@ -78,7 +73,6 @@ router.get('/my-orders', authenticateUser, async (req, res) => {
 });
 
 const { requireAdmin } = require('../middleware/auth');
-// 3. GET ALL ORDERS (ADMIN ONLY)
 router.get('/all', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const orders = await Order.findAll({
@@ -94,7 +88,6 @@ router.get('/all', authenticateUser, requireAdmin, async (req, res) => {
   }
 });
 
-// 4. UPDATE ORDER STATUS (ADMIN ONLY)
 router.patch('/:id/status', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const { status } = req.body;
@@ -113,7 +106,6 @@ router.patch('/:id/status', authenticateUser, requireAdmin, async (req, res) => 
   }
 });
 
-// 5. DELETE AN ORDER (ADMIN ONLY)
 router.delete('/:id', authenticateUser, requireAdmin, async (req, res) => {
   try {
     const order = await Order.findByPk(req.params.id);
@@ -122,10 +114,8 @@ router.delete('/:id', authenticateUser, requireAdmin, async (req, res) => {
       return res.status(404).json({ message: 'Order not found.' });
     }
 
-    // 1. Delete associated items first (prevents Foreign Key Constraint errors)
     await OrderItem.destroy({ where: { orderId: req.params.id } });
 
-    // 2. Delete the order
     await order.destroy();
 
     res.json({ message: 'Order deleted successfully!' });
