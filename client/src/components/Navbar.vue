@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router';
 import { authState } from '../stores/auth';
 import { cartState } from '../stores/cart';
+import logo from '../assets/logo.png';
 
 const router = useRouter();
 
@@ -14,7 +15,7 @@ async function handleLogout() {
 <template>
   <nav class="navbar">
     <div class="logo">
-      <router-link to="/">🍪 The Cookie Box</router-link>
+      <router-link to="/"><img :src="logo" alt="The Cookie Box" class="logo-img" /></router-link>
     </div>
     <div class="links">
       <router-link to="/">Home</router-link>
@@ -51,10 +52,13 @@ async function handleLogout() {
   color: white;
 }
 .logo a {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #f7ede2;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.logo-img {
+  height: 48px;
+  width: auto;
+  display: block;
 }
 .links {
   display: flex;
